@@ -1,4 +1,0 @@
-expressly/
-├─ assets/ (icon + splash source images)   ├─ capacitor.config.json (app name Expressly)
-├─ public/ (logo.png, icons, manifest)     ├─ index.html, package.json, vite.config.js
-├─ src/ (App.jsx, data.js, styles.css)     └─ .github/workflows/android.yml (builds APK)
