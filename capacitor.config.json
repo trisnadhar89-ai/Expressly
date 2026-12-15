@@ -1,0 +1,7 @@
+{
+  "appId": "com.expressly.app",
+  "appName": "Expressly",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "android": { "backgroundColor": "#000000" }
+}
