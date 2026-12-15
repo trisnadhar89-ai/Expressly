@@ -1,11 +1,9 @@
-
 name: Deploy Expressly App
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,17 +11,15 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,8 +27,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: "20"
+          # Removed `cache: 'npm'` so it does not fail when no lock file is present.
+          # If you commit a `package-lock.json` file, you can add `cache: 'npm'` back.
 
       - name: Install dependencies
         run: npm install
@@ -46,7 +43,8 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          # Change `./dist` if your app outputs to another folder (such as `./build` or `./out`)
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
         id: deployment
