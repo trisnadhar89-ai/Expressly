@@ -46,7 +46,13 @@ jobs:
             npx cap add android
           fi
 
-      - name: Sync web assets to Android
+      - name: Generate Android App Icons and Splash Screens
+        run: |
+          if [ -d assets ]; then
+            npx --yes @capacitor/assets@latest generate --android
+          fi
+
+      - name: Sync web assets and plugins to Android
         run: npx cap sync android
 
       - name: Grant execute permission for Gradle
